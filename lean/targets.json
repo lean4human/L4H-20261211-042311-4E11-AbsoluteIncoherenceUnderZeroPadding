@@ -24,6 +24,30 @@
           "value": "此题询问密度矩阵补上一维零块后，将非相干阶数提高一级是否恰好保留原来的绝对非相干条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero is ruled out by the order bounds, and the original adjacent-to-full order is excluded. The admissible full-order case, including dimension one, holds on both sides by finite spectral decomposition. Rank deficient states are permitted.",
+        "correspondence": {
+          "conclusion": "Absolute incoherence of the original density matrix at its given order is equivalent in both directions to absolute incoherence of the padded matrix at the next order in the enlarged dimension.",
+          "correspondence": "The target universally quantifies the exact dimension, order and state domain, uses the source outer-product and unitary-orbit definitions, constructs the appended zero row and column entrywise and states the required biconditional.",
+          "definitions": "Section Two and Section Two point One on page three define the trace-one positive semidefinite state and sparse outer-product sum. Definition Three on page ten defines absolute incoherence using every complex unitary conjugate. Corollary Two on page seventeen defines the extension.",
+          "hypotheses": "The dimension and incoherence order are positive integers with order at most the dimension and unequal to the order one below the dimension. Each complex square matrix is Hermitian, positive semidefinite and trace one.",
+          "reviewer": "site-review-4V5mnyVydWtqQka1QeG5BioX-2b7D-HAuzJ3SGgJOjA",
+          "scope": "This is the original fifth research question. Corollary Two settles the explicitly excluded order and the full-order case is immediate from spectral decomposition. The separate third-item purity question concerns a different inequality and is separately registered.",
+          "source_statement": "The independent fifth item of Section Five on page eighteen expressly asks whether Corollary Two extends to every other allowed incoherence order, with equivalence between a quantum state and its one-dimensional zero extension."
+        },
+        "dependencies": "The target imports Mathlib and defines the three mathematical predicates locally using complex matrices, finite sums, support cardinality, matrix star and unitary group membership. The source relies on Section Two, Definition Three and Corollary Two for definitions and scope.",
+        "domains": "All coordinates and matrix entries are over the complex numbers, and all dimensions and sparsity orders are natural numbers under the stated positive bounds. The trace-one Hermitian positive semidefinite condition specifies the quantum-state domain.",
+        "evidence": {
+          "audit_sha256": "49adf29614a0acb329681fdcef77065b53ac5fe9e5255c51f827c884b7db0181",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e85c3a0d7228f97832ceed0a3ac1e71ef8a43314940d240acb478bb5fa710bfd"
+        },
+        "nonvacuity": "For example, dimension four and order two obey the bounds and the exclusion, and the normalized identity is a density matrix. The statement also ranges over other density matrices, with nonempty unitary groups in both dimensions.",
+        "preparer": "site-publication-dcad60036d21eeb883996c16c402d372a513aa62",
+        "reviewer": "site-review-4V5mnyVydWtqQka1QeG5BioX-2b7D-HAuzJ3SGgJOjA",
+        "source_sha256": "f3cb5e43f6b044597c4dab8414d89b8ecacab6cc4786bfeba3eaf83ad3c3f80a",
+        "target_digest": "7df6cd22d12175cb8eef140b2204d5b1e373e8fc92aebbaff4e4222e8c911388"
+      },
       "source": {
         "authors": [
           "Nathaniel Johnston",
@@ -37,7 +61,7 @@
         "revision": "dcad60036d21eeb883996c16c402d372a513aa62",
         "sha256": "f3cb5e43f6b044597c4dab8414d89b8ecacab6cc4786bfeba3eaf83ad3c3f80a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7df6cd22d12175cb8eef140b2204d5b1e373e8fc92aebbaff4e4222e8c911388"
     }
   }
