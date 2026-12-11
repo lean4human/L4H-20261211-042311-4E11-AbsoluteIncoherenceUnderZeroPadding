@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n,k$ with $1\\le k\\le n$ and $k\\ne n-1$, and every complex $n\\times n$ density matrix $\\rho$, let $\\widetilde{\\rho}=\\rho\\oplus[0]$ be the density matrix obtained by appending one zero row and one zero column.",
+      "id": "domain-and-quantifiers",
+      "lean_fragment": "∀ (n k : ℕ), 1 ≤ k → k ≤ n → k ≠ n - 1 →\n    ∀ (ρ : Matrix (Fin n) (Fin n) ℂ), isDensity n ρ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is a Hermitian positive semidefinite matrix of trace one.",
+      "id": "density",
+      "lean_fragment": "let isDensity (d : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n    star A = A ∧ A.trace = 1 ∧\n      ∀ x : Fin d → ℂ,\n        0 ≤ (Finset.sum Finset.univ (fun i : Fin d =>\n          Finset.sum Finset.univ (fun j : Fin d => star (x i) * A i j * x j))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In dimension $d$, a density matrix $A$ is $r$-incoherent if there is a finite family of vectors $v_1,\\ldots,v_m\\in\\mathbb C^d$ for which\n$$\nA=\\sum_{j=1}^m v_jv_j^*,\\qquad\n\\bigl|\\{i:(v_j)_i\\ne0\\}\\bigr|\\le r\\quad\\text{for each }j.\n$$",
+      "id": "sparse-decomposition",
+      "lean_fragment": "let isKIncoherent (d k : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n    ∃ (m : ℕ) (v : Fin m → Fin d → ℂ),\n      (∀ a : Fin m, Set.ncard {i : Fin d | v a i ≠ 0} ≤ k) ∧\n        ∀ i j : Fin d, A i j = Finset.sum Finset.univ (fun a : Fin m => v a i * star (v a j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is absolutely $r$-incoherent if $UAU^*$ is $r$-incoherent for every complex $d\\times d$ unitary matrix $U$. Here $*$ denotes conjugate transpose.",
+      "id": "absolute-incoherence",
+      "lean_fragment": "let isAbsolutelyKIncoherent (d k : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n    ∀ U ∈ Matrix.unitaryGroup (Fin d) ℂ, isKIncoherent d k (U * A * star U)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\widetilde{\\rho}=\\rho\\oplus[0]$ be the density matrix obtained by appending one zero row and one zero column.",
+      "id": "one-zero-dimension",
+      "lean_fragment": "let padded : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n        fun i j =>\n          if hi : i.val < n then\n            if hj : j.val < n then ρ ⟨i.val, hi⟩ ⟨j.val, hj⟩ else 0\n          else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\rho$ absolutely $k$-incoherent if and only if $\\widetilde{\\rho}$ is absolutely $(k+1)$-incoherent?",
+      "id": "biconditional",
+      "lean_fragment": "isAbsolutelyKIncoherent n k ρ ↔ isAbsolutelyKIncoherent (n + 1) (k + 1) padded",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Corollary 2 proves the case $k=n-1$ for $n\\ge2$. When $k=n$, both properties hold for every density matrix by spectral decomposition.",
+      "id": "excluded-and-full-order-cases",
+      "lean_fragment": "∀ (n k : ℕ), 1 ≤ k → k ≤ n → k ≠ n - 1 →\n    ∀ (ρ : Matrix (Fin n) (Fin n) ℂ), isDensity n ρ →\n      let padded : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n        fun i j =>\n          if hi : i.val < n then\n            if hj : j.val < n then ρ ⟨i.val, hi⟩ ⟨j.val, hj⟩ else 0\n          else 0\n      isAbsolutelyKIncoherent n k ρ ↔ isAbsolutelyKIncoherent (n + 1) (k + 1) padded",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dcad60036d21eeb883996c16c402d372a513aa62",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition asks for an equivalence for every permitted dimension, incoherence order and density matrix, excluding the case already proved in Corollary Two. It gives explicit definitions of density, sparse outer-product decomposition, the unitary orbit condition and zero extension, so the question can be proved or refuted as a precise proposition.",
+      "credit": "Nathaniel Johnston, Shirin Moein, Rajesh Pereira and Sarah Plosker posed this independent question in the fifth item of Section Five of their 2022 paper, on page eighteen of the second arXiv version. The same authors proved the adjacent-to-full-order case in Corollary Two on page seventeen.",
+      "motivation": "Absolute incoherence characterizes a quantum state through all of its unitary conjugates and is consequently a spectral property. The question investigates whether the classification persists when a single zero eigenvalue is adjoined and the permitted number of nonzero coordinates increases by one.",
+      "statement": "For every pair of integers $n,k$ with $1\\le k\\le n$ and $k\\ne n-1$, and every complex $n\\times n$ density matrix $\\rho$, let $\\widetilde{\\rho}=\\rho\\oplus[0]$ be the density matrix obtained by appending one zero row and one zero column.\n\nIs $\\rho$ absolutely $k$-incoherent if and only if $\\widetilde{\\rho}$ is absolutely $(k+1)$-incoherent?",
+      "title": "Absolute incoherence under one-dimensional zero padding"
+    },
+    "zh": {
+      "contribution": "本题将原作者提出的等价问题精确登记为一个全称命题，涵盖允许的维数、非相干阶数和全部密度矩阵，并排除推论二已经解决的阶数。密度矩阵、稀疏向量外积分解、全体酉共轭以及补一维零的定义均已明确，从而给出可证明或否证的命题。",
+      "credit": "Nathaniel Johnston、Shirin Moein、Rajesh Pereira 和 Sarah Plosker 在二零二二年论文第二版预印本第十八页第五节第五项独立提出此问。四位原作者也在同一论文第十七页推论二中证明了阶数比维数小一的特例。",
+      "motivation": "绝对非相干性要求一个量子态的所有酉共轭都满足相应的非相干条件，因此可以通过谱来研究。原问题考察补入一个零特征值并将允许的非零坐标数提高一级时，这种分类是否恰好保持。",
+      "statement": "对任意满足 $1\\le k\\le n$ 且 $k\\ne n-1$ 的整数 $n,k$，以及任意复 $n\\times n$ 密度矩阵 $\\rho$，记 $\\widetilde{\\rho}=\\rho\\oplus[0]$ 为在末尾添一行零和一列零后得到的密度矩阵。\n\n$\\rho$ 是绝对 $k$-非相干的，当且仅当 $\\widetilde{\\rho}$ 是绝对 $(k+1)$-非相干的吗？",
+      "title": "补一维零后的绝对非相干性等价问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042311-4E11-AbsoluteIncoherenceUnderZeroPadding",
+  "review_scope": {
+    "boundary_cases": "Dimension zero is ruled out by the order bounds, and the original adjacent-to-full order is excluded. The admissible full-order case, including dimension one, holds on both sides by finite spectral decomposition. Rank deficient states are permitted.",
+    "correspondence": {
+      "conclusion": "Absolute incoherence of the original density matrix at its given order is equivalent in both directions to absolute incoherence of the padded matrix at the next order in the enlarged dimension.",
+      "correspondence": "The target universally quantifies the exact dimension, order and state domain, uses the source outer-product and unitary-orbit definitions, constructs the appended zero row and column entrywise and states the required biconditional.",
+      "definitions": "Section Two and Section Two point One on page three define the trace-one positive semidefinite state and sparse outer-product sum. Definition Three on page ten defines absolute incoherence using every complex unitary conjugate. Corollary Two on page seventeen defines the extension.",
+      "hypotheses": "The dimension and incoherence order are positive integers with order at most the dimension and unequal to the order one below the dimension. Each complex square matrix is Hermitian, positive semidefinite and trace one.",
+      "reviewer": "site-review-4V5mnyVydWtqQka1QeG5BioX-2b7D-HAuzJ3SGgJOjA",
+      "scope": "This is the original fifth research question. Corollary Two settles the explicitly excluded order and the full-order case is immediate from spectral decomposition. The separate third-item purity question concerns a different inequality and is separately registered.",
+      "source_statement": "The independent fifth item of Section Five on page eighteen expressly asks whether Corollary Two extends to every other allowed incoherence order, with equivalence between a quantum state and its one-dimensional zero extension."
+    },
+    "dependencies": "The target imports Mathlib and defines the three mathematical predicates locally using complex matrices, finite sums, support cardinality, matrix star and unitary group membership. The source relies on Section Two, Definition Three and Corollary Two for definitions and scope.",
+    "domains": "All coordinates and matrix entries are over the complex numbers, and all dimensions and sparsity orders are natural numbers under the stated positive bounds. The trace-one Hermitian positive semidefinite condition specifies the quantum-state domain.",
+    "nonvacuity": "For example, dimension four and order two obey the bounds and the exclusion, and the normalized identity is a density matrix. The statement also ranges over other density matrices, with nonempty unitary groups in both dimensions.",
+    "preparer": "site-publication-dcad60036d21eeb883996c16c402d372a513aa62",
+    "reviewer": "site-review-4V5mnyVydWtqQka1QeG5BioX-2b7D-HAuzJ3SGgJOjA",
+    "source_sha256": "f3cb5e43f6b044597c4dab8414d89b8ecacab6cc4786bfeba3eaf83ad3c3f80a",
+    "target_digest": "7df6cd22d12175cb8eef140b2204d5b1e373e8fc92aebbaff4e4222e8c911388"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nathaniel Johnston",
+      "Shirin Moein",
+      "Rajesh Pereira",
+      "Sarah Plosker"
+    ],
+    "locator": "Section 5, fifth item, on printed and PDF page 18. The question refers to Corollary 2 on page 17.",
+    "path": "README.md",
+    "prior_credit": "Nathaniel Johnston, Shirin Moein, Rajesh Pereira, and Sarah Plosker posed the zero-padding question and proved the special case in Corollary 2 of the same paper.",
+    "revision": "dcad60036d21eeb883996c16c402d372a513aa62",
+    "sha256": "f3cb5e43f6b044597c4dab8414d89b8ecacab6cc4786bfeba3eaf83ad3c3f80a"
+  },
+  "source_digest": "f3cb5e43f6b044597c4dab8414d89b8ecacab6cc4786bfeba3eaf83ad3c3f80a",
+  "sources": {
+    "README.md": {
+      "sha256": "f3cb5e43f6b044597c4dab8414d89b8ecacab6cc4786bfeba3eaf83ad3c3f80a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isDensity (d : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n    star A = A ∧ A.trace = 1 ∧\n      ∀ x : Fin d → ℂ,\n        0 ≤ (Finset.sum Finset.univ (fun i : Fin d =>\n          Finset.sum Finset.univ (fun j : Fin d => star (x i) * A i j * x j))).re\n  let isKIncoherent (d k : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n    ∃ (m : ℕ) (v : Fin m → Fin d → ℂ),\n      (∀ a : Fin m, Set.ncard {i : Fin d | v a i ≠ 0} ≤ k) ∧\n        ∀ i j : Fin d, A i j = Finset.sum Finset.univ (fun a : Fin m => v a i * star (v a j))\n  let isAbsolutelyKIncoherent (d k : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n    ∀ U ∈ Matrix.unitaryGroup (Fin d) ℂ, isKIncoherent d k (U * A * star U)\n  ∀ (n k : ℕ), 1 ≤ k → k ≤ n → k ≠ n - 1 →\n    ∀ (ρ : Matrix (Fin n) (Fin n) ℂ), isDensity n ρ →\n      let padded : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n        fun i j =>\n          if hi : i.val < n then\n            if hj : j.val < n then ρ ⟨i.val, hi⟩ ⟨j.val, hj⟩ else 0\n          else 0\n      isAbsolutelyKIncoherent n k ρ ↔ isAbsolutelyKIncoherent (n + 1) (k + 1) padded\n",
+    "state": "preparing",
+    "target_digest": "7df6cd22d12175cb8eef140b2204d5b1e373e8fc92aebbaff4e4222e8c911388"
+  },
+  "target_id": "proposition"
+}

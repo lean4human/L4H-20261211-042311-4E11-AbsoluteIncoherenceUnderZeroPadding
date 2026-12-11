@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound on the order forces the dimension to be positive, so natural subtraction by one agrees with ordinary integer subtraction here.",
+      "clause": "domain-and-quantifiers",
+      "conclusion": "Every admitted state is subject to the same equivalence after the dimension and order each increase by one.",
+      "definitions": "The index type Fin n represents the n coordinates of a finite complex matrix. Natural indices cover every integer admitted by the displayed bounds.",
+      "dependencies": "The type and index restrictions use finite complex matrices and natural arithmetic. The positivity and normalization requirements are given by the local density definition.",
+      "hypotheses": "Both lower and upper order bounds and the exclusion of the order one below the dimension are separate antecedents. The state must satisfy the density predicate.",
+      "nonvacuity": "Identity matrices divided by the positive dimension are density matrices. For instance dimension four and order two satisfy every numerical antecedent.",
+      "quantifiers": "The question ranges universally over every admissible positive integer dimension and order and then over every complex density matrix of that dimension.",
+      "scope_and_credit": "Section Two point One of the paper supplies the order range and Section Five item five excludes the already settled adjacent-to-full order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank deficient states are included, as required for the padded state. Dimension zero has no trace-one matrix and is independently excluded by the order bounds.",
+      "clause": "density",
+      "conclusion": "This predicate selects precisely the quantum states quantified in the original question. The padded matrix also satisfies it because the new coordinate contributes zero.",
+      "definitions": "Matrix star is conjugate transpose, so equality with the original matrix makes it Hermitian. The displayed nested sum is the real part of the Hermitian quadratic form.",
+      "dependencies": "Hermiticity makes the quadratic form real, so taking its real part preserves positive semidefiniteness. No separate spectral condition is imposed.",
+      "hypotheses": "The trace equals the complex number one and the quadratic form has nonnegative real part on every vector. Together with Hermiticity this is exactly positive semidefiniteness and trace one.",
+      "nonvacuity": "A diagonal matrix with every diagonal entry the reciprocal of the positive dimension witnesses a nonempty density domain, including dimension one.",
+      "quantifiers": "The quadratic form is tested for every complex vector indexed by the entire matrix dimension. Hermiticity and trace normalization are simultaneous requirements.",
+      "scope_and_credit": "Section Two on page three defines a mixed state as a positive semidefinite trace-one matrix and explicitly adopts trace one for lowercase Greek state symbols.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero summands are harmless. An empty family represents only the zero matrix, which cannot be a density matrix, and full order permits every vector support.",
+      "clause": "sparse-decomposition",
+      "conclusion": "This is exactly ordinary incoherence, equivalently factor width at most the chosen order, for a positive semidefinite matrix in the fixed coordinate system.",
+      "definitions": "The family is a map from its number of summands to coordinate vectors. Set cardinality counts nonzero coordinates over the finite index type. Multiplication by the conjugate of the column entry is the outer product.",
+      "dependencies": "Complex scalar conjugation, finite summation and finite support cardinality suffice. The density restriction is imposed on states by the surrounding proposition and is preserved by unitary conjugation.",
+      "hypotheses": "Each vector may have any complex entries and at most the specified number of nonzero coordinates. The equality represents the full matrix as the sum of those outer products.",
+      "nonvacuity": "The spectral decomposition supplies finite outer products for all density matrices at the full order. A normalized diagonal state also admits a family of single-coordinate vectors.",
+      "quantifiers": "There exists a finite family of complex vectors indexed by Fin m. The support bound holds for each family member and the matrix equality holds for every entry.",
+      "scope_and_credit": "Page three, Section Two point One, gives the finite outer-product description and the exact support upper bound. The target implements that description without an additional orthogonality requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity unitary is allowed, and the dimensions of the two absolute predicates are respectively the original dimension and the dimension after padding.",
+      "clause": "absolute-incoherence",
+      "conclusion": "Absolute incoherence demands a sparse decomposition for each unitary conjugate. The existential decomposition is inside the universal unitary condition, as in the paper.",
+      "definitions": "Unitary group membership expresses the unitary restriction and matrix multiplication with matrix star forms precisely the conjugation in Definition Three.",
+      "dependencies": "The unitary group and matrix star are Mathlib objects. The locally defined ordinary incoherence supplies the condition on each conjugate.",
+      "hypotheses": "The starting matrix is a density matrix or its zero extension. Unitary conjugation preserves trace, Hermiticity and positive semidefiniteness, so the local predicate is used on mixed states.",
+      "nonvacuity": "Each finite unitary group contains the identity, so the universal condition ranges over a nonempty group for every admitted dimension.",
+      "quantifiers": "For each tested dimension, every member of the complex unitary group must send the given matrix to an ordinarily incoherent matrix of the specified order.",
+      "scope_and_credit": "Definition Three on page ten assigns exactly this universal orbit property. It is the absolute condition used in both Corollary Two and the fifth open question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is exactly one new row and one new column, including their intersection. For dimension one the resulting matrix has two rows and two columns.",
+      "clause": "one-zero-dimension",
+      "conclusion": "The newly defined matrix is the same one-dimensional zero extension named in Corollary Two and in the question referring to that corollary.",
+      "definitions": "The two dependent index bounds construct original Fin indices where valid. The alternative values are zero, yielding the original matrix in the upper left with a final zero row and column.",
+      "dependencies": "The construction uses the original matrix, natural index inequalities and the zero complex scalar. No selected unitary, rank assumption or spectral transformation occurs in this definition.",
+      "hypotheses": "The original density hypothesis is already present. The new last diagonal entry is zero, so the trace remains one and the extended quadratic form restricts to the original coordinates.",
+      "nonvacuity": "Every positive-dimensional density matrix has this well-defined extension. Positivity follows from evaluating its quadratic form on the original coordinates and normalization is preserved.",
+      "quantifiers": "Each of the two entry indices ranges over the enlarged dimension. When both belong to the original dimension, the corresponding original entry is retained.",
+      "scope_and_credit": "Corollary Two on page seventeen explicitly obtains the new state by appending a row and column of zeros. Section Five item five reuses this particular construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order just below the dimension is excluded as already established by Corollary Two. The full-order case is included and both absolute properties then hold.",
+      "clause": "biconditional",
+      "conclusion": "The Lean biconditional captures precisely the authors asking whether the two absolute properties are equivalent. Either direction may fail and a proof must establish both.",
+      "definitions": "The left predicate is absolute incoherence at the chosen order in the original dimension. The right predicate uses the same definition in the enlarged dimension with the order increased by one.",
+      "dependencies": "The two predicates rely on the same sparse-decomposition and absolute-incoherence definitions. The padding construction determines the right-hand input with no dependence on the chosen unitary.",
+      "hypotheses": "The numerical restrictions precede the state quantifier and the density premise. Padding is determined by the original state and requires no extra variable or hypothesis.",
+      "nonvacuity": "There are admitted pairs below full order, including dimension four with order two, and density matrices in every admitted dimension, so the statement contains substantive cases.",
+      "quantifiers": "For each dimension, order and density matrix satisfying the preceding hypotheses, both implication directions are asserted for that same matrix and its extension.",
+      "scope_and_credit": "Page eighteen, Section Five item five, is the independent original question posed by Johnston, Moein, Pereira and Plosker. The paper gives the equivalence only for the excluded order in Corollary Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one admits only full order. Dimension two excludes order one and includes full order. Higher dimensions include the other orders, with the same exclusion.",
+      "clause": "excluded-and-full-order-cases",
+      "conclusion": "The excluded case is the equivalence already proved in Corollary Two. At full order the two absolute predicates in the target hold by the spectral decomposition in their respective dimensions.",
+      "definitions": "At full order a finite vector has at most the dimension many nonzero coordinates. The spectral decomposition therefore supplies incoherence for all mixed states and all of their unitary conjugates.",
+      "dependencies": "The text on pages four and eleven establishes the full-order observation, while Corollary Two on page seventeen supplies the excluded special case. The target retains the correct order arithmetic.",
+      "hypotheses": "When the dimension is at least two, order one below the dimension is admissible under the general bounds but is expressly removed by the additional inequality.",
+      "nonvacuity": "The full-order boundary and the nonempty families of smaller allowed orders are both genuine parts of the numerical domain. The restriction does remove the known case without eliminating the open range.",
+      "quantifiers": "All positive integer dimensions are covered with every order from one through the dimension except the order one below it. In particular the full order remains quantified.",
+      "scope_and_credit": "The original four authors receive credit for proposing the extension and proving the adjacent-to-full case. The full-order observation is explanatory context for the universal target and remains within their stated range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e85c3a0d7228f97832ceed0a3ac1e71ef8a43314940d240acb478bb5fa710bfd",
+  "repository": "lean4human/L4H-20261211-042311-4E11-AbsoluteIncoherenceUnderZeroPadding",
+  "reviewer_operation": "site-review-4V5mnyVydWtqQka1QeG5BioX-2b7D-HAuzJ3SGgJOjA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the complete fifth open question from page eighteen of the second arXiv version, with the order range and mixed-state convention from page three, Definition Three on page ten, and the one-row and one-column zero extension in Corollary Two on page seventeen. Each part is anchored to the very same frozen Lean target. The density predicate preserves Hermiticity, trace one and positivity, the finite outer-product sum encodes the stated coordinate support bound, and the absolute condition independently quantifies every unitary in its dimension. The original integer range, exclusion, arbitrary state and both implication directions are present. The full-order boundary agrees with pages four and eleven. No original hypothesis or conclusion is omitted.",
+  "source_digest": "f3cb5e43f6b044597c4dab8414d89b8ecacab6cc4786bfeba3eaf83ad3c3f80a",
+  "target_id": "proposition"
+}
