@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042311-4E11-AbsoluteIncoherenceUnderZeroPadding",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n,k$ with $1\\le k\\le n$ and $k\\ne n-1$, and every complex $n\\times n$ density matrix $\\rho$, let $\\widetilde{\\rho}=\\rho\\oplus[0]$ be the density matrix obtained by appending one zero row and one zero column.\n\nIs $\\rho$ absolutely $k$-incoherent if and only if $\\widetilde{\\rho}$ is absolutely $(k+1)$-incoherent?",
+          "title": "Absolute incoherence under one-dimensional zero padding",
+          "value": "The question asks whether absolute incoherence in the original dimension is equivalent to absolute incoherence at the next level after adjoining one zero dimension."
+        },
+        "zh": {
+          "statement": "对任意满足 $1\\le k\\le n$ 且 $k\\ne n-1$ 的整数 $n,k$，以及任意复 $n\\times n$ 密度矩阵 $\\rho$，记 $\\widetilde{\\rho}=\\rho\\oplus[0]$ 为在末尾添一行零和一列零后得到的密度矩阵。\n\n$\\rho$ 是绝对 $k$-非相干的，当且仅当 $\\widetilde{\\rho}$ 是绝对 $(k+1)$-非相干的吗？",
+          "title": "补一维零后的绝对非相干性等价问题",
+          "value": "此题询问密度矩阵补上一维零块后，将非相干阶数提高一级是否恰好保留原来的绝对非相干条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nathaniel Johnston",
+          "Shirin Moein",
+          "Rajesh Pereira",
+          "Sarah Plosker"
+        ],
+        "locator": "Section 5, fifth item, on printed and PDF page 18. The question refers to Corollary 2 on page 17.",
+        "path": "README.md",
+        "prior_credit": "Nathaniel Johnston, Shirin Moein, Rajesh Pereira, and Sarah Plosker posed the zero-padding question and proved the special case in Corollary 2 of the same paper.",
+        "revision": "dcad60036d21eeb883996c16c402d372a513aa62",
+        "sha256": "f3cb5e43f6b044597c4dab8414d89b8ecacab6cc4786bfeba3eaf83ad3c3f80a"
+      },
+      "state": "preparing",
+      "target_digest": "7df6cd22d12175cb8eef140b2204d5b1e373e8fc92aebbaff4e4222e8c911388"
+    }
+  }
 }
